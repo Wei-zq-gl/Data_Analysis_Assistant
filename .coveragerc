@@ -1,0 +1,7 @@
+[run]
+; 手动运行的工具脚本不纳入覆盖率统计，避免污染真实信号
+omit =
+    eval/run_eval.py
+    eval/create_dataset.py
+    eval/show_failures.py
+    eval/_validate_sql.py

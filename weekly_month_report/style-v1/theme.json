@@ -1,0 +1,28 @@
+{
+  "id": "theme-a",
+  "name": "A 冷灰蓝",
+  "desc": "克制、清爽，适合常规周报与投影",
+  "vars": {
+    "bg": "#F2F5F9",
+    "surface": "#FFFFFF",
+    "ink": "#16202C",
+    "muted": "#5C6C7E",
+    "line": "#D7DFEA",
+    "accent": "#2B5FD9",
+    "accent-soft": "#E7EEFC",
+    "down": "#C0392B",
+    "radius": "14px",
+    "font-body": "\"Microsoft YaHei\", \"PingFang SC\", sans-serif",
+    "font-num": "\"Segoe UI\", \"Arial\", sans-serif"
+  },
+  "css": ".theme-a .page::before { content: \"\"; position: absolute; top: 0; left: 0; width: 260px; height: 8px; background: var(--accent); }\n.theme-a .kpi { border-top: 4px solid var(--accent); }\n.theme-a tbody tr:nth-child(even) { background: var(--accent-soft); }\n.theme-a .cover-index { font: 800 360px/1 var(--font-num); color: var(--accent-soft); }",
+  "layout": {
+    "page_width": 1920,
+    "page_height": 1080,
+    "pad_top": 88,
+    "pad_right": 112,
+    "pad_bottom": 72,
+    "pad_left": 112,
+    "table_max_rows_per_page": 10
+  }
+}

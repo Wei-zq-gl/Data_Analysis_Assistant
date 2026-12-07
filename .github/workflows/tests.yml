@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run tests with coverage
+        run: >
+          python -m pytest -q
+          --cov=assistant_core --cov=nl2sql --cov=app_db
+          --cov=performance_assistant_web --cov=config --cov=eval
+          --cov-report=term-missing:skip-covered
+          --cov-report=json
+          --cov-fail-under=85
+
+      - name: Check per-module coverage floors
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+
+          floors = {
+              "assistant_core.py": 95,
+              "nl2sql.py": 83,
+              "app_db.py": 90,
+              "performance_assistant_web.py": 73,
+              "config.py": 89,
+              "eval/evaluators.py": 89,
+              "eval/local_replay.py": 70,
+          }
+          with open("coverage.json", encoding="utf-8") as handle:
+              files = json.load(handle)["files"]
+
+          bad = []
+          for name, floor in floors.items():
+              actual = files[name]["summary"]["percent_covered"]
+              if actual < floor:
+                  bad.append(f"{name}: {actual:.1f}% < {floor}%")
+
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("各模块覆盖率达标")
+          PY
+

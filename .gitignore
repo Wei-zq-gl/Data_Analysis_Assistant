@@ -1,0 +1,51 @@
+# 依赖与缓存
+__pycache__/
+.pytest_cache/
+.vscode/
+.venv/
+venv/
+.coverage
+.coverage.*
+coverage.json
+htmlcov/
+
+# 应用库与 SQLite 日志：只保留在本地，不入库（业务库 data.sqlite 随仓库提供）
+app.sqlite
+app.sqlite-wal
+app.sqlite-shm
+app.sqlite-journal
+
+# 使用记录与生成产物
+reports/
+chroma_db/
+.screenshots/
+.trae-html-share-packages/
+nl2sql-eval-report/
+project_intro.html
+tmp_week/
+
+# 周报/月报生成产物：快照、渲染页、PPTX/PDF 均可重新生成
+weekly_month_report/pipeline/out/
+weekly_month_report/pipeline/snapshots/
+weekly_month_report/style-v1/out/
+
+# 评估产物：日志与跑分报告可重复生成
+eval/*.log
+eval/*report*.json
+
+# 本机密钥环境变量
+.env
+
+# 本地脚本、草稿与账号表
+agent_clone.py
+plan.md
+users.csv
+
+# 本地资料与技能（原始 Excel、介绍页、评估排查 Skill）
+docs
+llm-eval-triage
+
+.dockerignore
+.env.example
+Dockerfile
+docker-compose.yml
