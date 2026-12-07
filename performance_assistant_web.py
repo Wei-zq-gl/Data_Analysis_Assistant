@@ -1,4 +1,4 @@
-"""员工业绩数据分析助手（Web 交互版）
+"""业绩数据分析AI助手（Web 交互版）
 
 核心流程在 assistant_core 中，这里只负责 Flask 路由、登录、后台任务与应用库存储。
 
@@ -59,7 +59,7 @@ SSE_HEARTBEAT_SECONDS = 15
 WEB_THREADS = int(os.getenv("WEB_THREADS", "16"))
 AUTO_OPEN_BROWSER = os.getenv("WEB_AUTO_OPEN", "1") == "1"
 
-INTRO = """员工业绩数据分析助手（Web 版）
+INTRO = """业绩数据分析AI助手（Web 版）
 能做的事：
 1. 取数：用自然语言查询员工绩效与过程数据，自动生成 SQL 并返回结果或明细；
 2. 分析：按「定目标 → 看数据 → 找异常和差异 → 提假设 → 拆指标 → 选模型验证 → 解释结论 → 写建议报告」输出诊断报告；
@@ -602,7 +602,7 @@ def main():
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8")
 
-    parser = argparse.ArgumentParser(description="员工业绩数据分析助手 Web 服务")
+    parser = argparse.ArgumentParser(description="业绩数据分析AI助手 Web 服务")
     parser.add_argument(
         "--create-user", metavar="USERNAME", help="预置账号（密码交互输入）后退出"
     )

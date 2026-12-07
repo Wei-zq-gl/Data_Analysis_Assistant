@@ -461,7 +461,7 @@ def _registry_text():
     return "\n".join(lines)
 
 
-SPEC_PROMPT = """你是员工绩效数据分析助手。请把用户问题转换成 JSON 查询意图（spec），不要输出 SQL。
+SPEC_PROMPT = """你是业绩数据分析AI助手。请把用户问题转换成 JSON 查询意图（spec），不要输出 SQL。
 
 表结构：
 {ddls}
